@@ -1,4 +1,5 @@
 import { ClipboardList, HandHeart, UserPlus } from "lucide-react";
+import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 
 const steps = [
@@ -13,11 +14,20 @@ export function Steps() {
       <div className="mx-auto max-w-6xl px-4 py-20">
         <SectionHeading title="How BloodBridge works" />
         <ol className="grid gap-4 md:grid-cols-3">
-          {steps.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-xl border bg-card p-6">
-              <Icon className="size-8 text-primary" aria-hidden />
-              <h3 className="mt-4 font-heading text-xl font-semibold">{title}</h3>
-              <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
+          {steps.map(({ icon: Icon, title, text }, index) => (
+            <li key={title} className="h-full">
+              <Reveal delay={index * 0.12} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                  <span aria-hidden className="absolute -top-3 right-3 font-heading text-8xl font-semibold text-primary/8">
+                    {index + 1}
+                  </span>
+                  <span className="grid size-12 place-items-center rounded-xl bg-secondary text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 font-heading text-xl font-semibold">{title}</h3>
+                  <p className="mt-2 leading-7 text-muted-foreground">{text}</p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>
