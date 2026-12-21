@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/dashboard/page-title";
+import { RecentRequests } from "@/components/requests/recent-requests";
 import { getSession } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const session = await getSession();
-  const name = session?.user.name ?? "";
+  const user = session?.user;
+  if (!user) return null;
 
   return (
-    <PageTitle
-      title={`Welcome, ${name}`}
-      description="Here is what is happening with your account today."
-    />
+    <div className="space-y-8">
+      <PageTitle
+        title={`Welcome, ${user.name}`}
+        description="Here is what is happening with your account today."
+      />
+      {user.role === "donor" && <RecentRequests user={{ id: user.id, role: user.role }} />}
+    </div>
   );
 }
