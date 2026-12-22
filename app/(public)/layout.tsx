@@ -1,3 +1,4 @@
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { getSession } from "@/lib/session";
@@ -10,6 +11,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <Navbar user={session ? { name: session.user.name, image: session.user.image } : null} />
       <main className="flex-1">{children}</main>
       <Footer />
+      <ChatWidget />
     </MotionProvider>
   );
 }
