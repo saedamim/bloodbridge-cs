@@ -15,6 +15,9 @@ const client = (globalForMongo.mongoClient ??= new MongoClient(uri));
 export const auth = betterAuth({
   database: mongodbAdapter(client.db("bloodbridge"), { client }),
   emailAndPassword: { enabled: true },
+  // keep the session in a signed cookie for 2 minutes, so each page does not
+  // have to ask the database again (this is the main cause of slow page changes)
+  session: { cookieCache: { enabled: true, maxAge: 2 * 60 } },
   user: {
     // name, email and image (the avatar) are built in
     additionalFields: {
