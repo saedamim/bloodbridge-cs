@@ -7,7 +7,10 @@ import { MongoClient } from "mongodb";
 const uri = process.env.MONGODB_URI;
 if (!uri) throw new Error("Missing environment variable: MONGODB_URI");
 
-const client = new MongoClient(uri);
+// reuse one client across hot reloads and serverless invocations,
+// otherwise every reload opens a new connection pool
+const globalForMongo = globalThis as unknown as { mongoClient?: MongoClient };
+const client = (globalForMongo.mongoClient ??= new MongoClient(uri));
 
 export const auth = betterAuth({
   database: mongodbAdapter(client.db("bloodbridge"), { client }),
