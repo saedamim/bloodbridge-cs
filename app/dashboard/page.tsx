@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RequestsChart } from "@/components/dashboard/requests-chart";
 import { StatsCards } from "@/components/dashboard/stats-cards";
 import { PageTitle } from "@/components/dashboard/page-title";
 import { RecentRequests } from "@/components/requests/recent-requests";
@@ -17,7 +18,12 @@ export default async function DashboardPage() {
         title={`Welcome, ${user.name}`}
         description="Here is what is happening with your account today."
       />
-      {(user.role === "admin" || user.role === "volunteer") && <StatsCards />}
+      {(user.role === "admin" || user.role === "volunteer") && (
+        <>
+          <StatsCards />
+          <RequestsChart />
+        </>
+      )}
       {user.role === "donor" && <RecentRequests user={{ id: user.id, role: user.role }} />}
     </div>
   );
