@@ -19,3 +19,18 @@ export type DonationRequest = {
 };
 
 export type Paginated<T> = { items: T[]; total: number; page: number; pages: number };
+
+export type UserRole = "donor" | "volunteer" | "admin";
+export type UserStatus = "active" | "blocked";
+
+export type UserRecord = {
+  id: string;
+  name: string;
+  email: string;
+  image?: string | null;
+  role: UserRole;
+  status: UserStatus;
+  bloodGroup?: string;
+  district?: string;
+  upazila?: string;
+};
