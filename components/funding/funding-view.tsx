@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { GiveFundDialog } from "@/components/funding/give-fund-dialog";
 import { Button } from "@/components/ui/button";
 import { useApi } from "@/hooks/use-api";
 import { api } from "@/lib/api";
+import { celebrate } from "@/lib/confetti";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import type { FundList } from "@/lib/types";
 
@@ -16,39 +18,35 @@ type Props = { sessionId?: string; canceled?: boolean };
 export function FundingView({ sessionId, canceled }: Props) {
   const router = useRouter();
   const [page, setPage] = useState(1);
-  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(
-    canceled ? { ok: false, text: "Payment canceled. You were not charged." } : null
-  );
   const { data, error, loading, reload } = useApi<FundList>(`/api/funds?page=${page}&limit=${PAGE_SIZE}`);
 
-  // back from Stripe: ask the server to verify the payment, then clean the address bar
+  // back from Stripe, the payment was canceled
   useEffect(() => {
-    if (!sessionId) return;
-    let cancelled = false;
+    if (!canceled) return;
+    toast.info("Payment canceled. You were not charged.");
+    router.replace("/dashboard/funding");
+  }, [canceled, router]);
+
+  // back from Stripe: ask the server to verify the payment, then clean the address bar.
+  // The ref makes sure a session is confirmed only once, even if React runs the effect twice.
+  const confirmed = useRef<string | null>(null);
+  useEffect(() => {
+    if (!sessionId || confirmed.current === sessionId) return;
+    confirmed.current = sessionId;
     api("/api/funds/confirm", { method: "POST", json: { sessionId } })
-      .then(() => !cancelled && setNotice({ ok: true, text: "Thank you! Your fund was received." }))
-      .catch((err: Error) => !cancelled && setNotice({ ok: false, text: err.message }))
+      .then(() => {
+        toast.success("Thank you! Your fund was received.");
+        celebrate();
+      })
+      .catch((err: Error) => toast.error(err.message))
       .finally(() => {
-        if (cancelled) return;
         reload();
         router.replace("/dashboard/funding");
       });
-    return () => {
-      cancelled = true;
-    };
   }, [sessionId, reload, router]);
 
   return (
     <div className="space-y-6">
-      {notice && (
-        <p
-          role={notice.ok ? "status" : "alert"}
-          className={`rounded-lg px-3 py-2 text-sm ${notice.ok ? "bg-emerald-100 text-emerald-900" : "bg-destructive/10 text-destructive"}`}
-        >
-          {notice.text}
-        </p>
-      )}
-
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-5">
         <div>
           <p className="text-sm text-muted-foreground">Total funds raised</p>

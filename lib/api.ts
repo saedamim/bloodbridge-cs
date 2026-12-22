@@ -4,6 +4,11 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5050
 
 let cached: { token: string; expires: number } | null = null;
 
+/** Forget the saved token. Call on login and logout so one user never reuses another user's token. */
+export function clearApiToken() {
+  cached = null;
+}
+
 async function getToken(): Promise<string> {
   if (cached && cached.expires > Date.now() + 30_000) return cached.token;
   const { data } = await authClient.token();

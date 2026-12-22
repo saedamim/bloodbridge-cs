@@ -4,8 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { HeartHandshake, HeartPulse, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Field, FormError, inputClass } from "@/components/shared/form-field";
+import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
+import { clearApiToken } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
+import { celebrate } from "@/lib/confetti";
 
 type LoginRole = "donor" | "volunteer" | "admin";
 
@@ -33,7 +36,9 @@ export function LoginForm({ next }: { next: string }) {
       password: String(form.get("password")),
     });
     if (signInError || !data) {
-      setError(signInError?.message ?? "Wrong email or password");
+      const message = signInError?.message ?? "Wrong email or password";
+      setError(message);
+      toast.error(message);
       setBusy(false);
       return;
     }
@@ -43,10 +48,15 @@ export function LoginForm({ next }: { next: string }) {
     const actual = (data.user as { role?: string }).role ?? "donor";
     if (actual !== role) {
       await authClient.signOut();
-      setError(`This account is ${actual === "admin" ? "an" : "a"} ${label(actual)}. Choose the ${label(actual)} tab to log in.`);
+      const message = `This account is ${actual === "admin" ? "an" : "a"} ${label(actual)}. Choose the ${label(actual)} tab to log in.`;
+      setError(message);
+      toast.error(message);
       setBusy(false);
       return;
     }
+    clearApiToken();
+    toast.success(`Welcome back, ${data.user.name.split(" ")[0]}!`);
+    celebrate();
     router.push(next);
     router.refresh();
   }
