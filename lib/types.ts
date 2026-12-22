@@ -48,3 +48,6 @@ export type Donor = {
 
 export type Fund = { id: string; name: string; amount: number; currency: string; createdAt: string };
 export type FundList = Paginated<Fund> & { totalAmount: number };
+
+export type SeriesRange = "daily" | "weekly" | "monthly";
+export type RequestSeries = { range: SeriesRange; total: number; points: { start: string; count: number }[] };
