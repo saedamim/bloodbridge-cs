@@ -13,7 +13,7 @@
 - Home page with a banner ("Join as a donor" / "Search Donors"), a blood compatibility checker, how-it-works steps, safety tips, contact section and footer
 - Register (name, email, avatar upload, blood group, district, upazila, password) and login
 - `/donation-requests`: every pending request as a card, with pagination
-- `/search`: find donors by blood group, district and upazila. Nothing shows until you press Search
+- `/search`: find donors by blood group, district and upazila. Nothing shows until you press Search. "Download PDF" saves every result (not only the page on screen)
 
 **Donor**
 - Dashboard with a welcome message and the three most recent requests
@@ -50,6 +50,7 @@
 | `shadcn`, `@base-ui/react`, `class-variance-authority`, `cn` | UI components (button, dialog, dropdown menu) |
 | `lucide-react` | Icons |
 | `motion` | Scroll animations |
+| `jspdf`, `jspdf-autotable` | Download donor search results as a PDF |
 
 Avatar upload goes through imgBB. Payments use Stripe Checkout (handled by the server).
 
