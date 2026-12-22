@@ -30,6 +30,9 @@
 - Everything a volunteer can do, plus edit and delete any request
 - All Users: filter by status, block and unblock, make volunteer, make admin
 
+**AI assistant**
+- A floating chatbot on every page answers questions about blood donation and about using BloodBridge. It always shows a "consult a healthcare professional" notice. It runs on the server with the Claude API, so no key reaches the browser
+
 **Behind the scenes**
 - Role-based access on both the pages and the API; blocked users cannot create or accept requests
 - Private pages are checked on the server, so reloading a dashboard page keeps you signed in
