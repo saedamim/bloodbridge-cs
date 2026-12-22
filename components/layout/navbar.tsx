@@ -9,7 +9,7 @@ import { Logo } from "@/components/shared/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 const publicLinks = [{ href: "/donation-requests", label: "Donation Requests" }];
-const memberLinks = [...publicLinks, { href: "/funding", label: "Funding" }];
+const memberLinks = [...publicLinks, { href: "/dashboard/funding", label: "Funding" }];
 
 export function Navbar({ user }: { user: NavUser | null }) {
   const pathname = usePathname();
