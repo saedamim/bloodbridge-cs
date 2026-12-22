@@ -34,3 +34,5 @@ export type UserRecord = {
   district?: string;
   upazila?: string;
 };
+
+export type Stats = { totalDonors: number; totalRequests: number; totalFunding: number };
