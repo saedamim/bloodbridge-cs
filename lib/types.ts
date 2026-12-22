@@ -36,3 +36,12 @@ export type UserRecord = {
 };
 
 export type Stats = { totalDonors: number; totalRequests: number; totalFunding: number };
+
+export type Donor = {
+  id: string;
+  name: string;
+  image?: string | null;
+  bloodGroup: string;
+  district: string;
+  upazila: string;
+};
