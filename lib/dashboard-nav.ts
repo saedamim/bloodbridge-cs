@@ -18,7 +18,7 @@ const items: NavItem[] = [
   { href: "/dashboard/my-donation-requests", label: "My Donation Requests", icon: ListChecks, roles: ["donor"] },
   { href: "/dashboard/all-blood-donation-request", label: "All Blood Donation Requests", icon: ListChecks, roles: ["admin", "volunteer"] },
   { href: "/dashboard/create-donation-request", label: "Create Donation Request", icon: CirclePlus, roles: ["admin", "volunteer", "donor"] },
-  { href: "/funding", label: "Funding", icon: HandCoins, roles: ["admin", "volunteer", "donor"] },
+  { href: "/dashboard/funding", label: "Funding", icon: HandCoins, roles: ["admin", "volunteer", "donor"] },
   { href: "/dashboard/profile", label: "Profile", icon: UserRound, roles: ["admin", "volunteer", "donor"] },
 ];
 

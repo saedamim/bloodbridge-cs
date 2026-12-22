@@ -45,3 +45,6 @@ export type Donor = {
   district: string;
   upazila: string;
 };
+
+export type Fund = { id: string; name: string; amount: number; currency: string; createdAt: string };
+export type FundList = Paginated<Fund> & { totalAmount: number };

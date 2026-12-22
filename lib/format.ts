@@ -16,3 +16,7 @@ export function formatTime(value: string): string {
 export function formatMoney(amount: number): string {
   return amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
 }
+
+export function formatDateTime(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
