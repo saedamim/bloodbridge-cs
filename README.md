@@ -25,6 +25,7 @@
 **Volunteer**
 - Everything a donor can do, plus all requests with status filter and status updates
 - Dashboard cards: total donors, total funding, total requests
+- A chart of donation requests per day, week or month (hover for exact numbers, or switch to a table view)
 
 **Admin**
 - Everything a volunteer can do, plus edit and delete any request
